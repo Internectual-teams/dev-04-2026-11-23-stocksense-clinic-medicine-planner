@@ -1,0 +1,9 @@
+medicine_code,name,unit,pack_size,lead_time_days
+PCM500,Paracetamol 500 mg,tablet,100,7
+ORS,Oral rehydration salts,sachet,50,7
+AMX250,Amoxicillin 250 mg,capsule,100,14
+MET500,Metformin 500 mg,tablet,100,7
+AML5,Amlodipine 5 mg,tablet,100,7
+IFA,Iron and folic acid,tablet,100,7
+ZNC20,Zinc 20 mg dispersible,tablet,100,7
+CTZ10,Cetirizine 10 mg,tablet,100,7

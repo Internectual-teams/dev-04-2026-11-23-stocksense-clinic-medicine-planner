@@ -74,7 +74,53 @@ Clinics: `VRH-01` to `VRH-12`. Dates ISO (YYYY-MM-DD). Weeks start on Monday. Al
 
 ## Running the whole product
 
-`python run_all.py` runs ledger → forecast and anomaly → reorder → insights and writes the weekly review report. The workspace runs Python in the browser, so nothing here starts a web server or calls a teammate's running service: parts talk only through the shared files above.
+### Setup & Installation
+Ensure Python 3.10+ is installed with the required dependencies:
+```bash
+pip install pandas matplotlib pytest
+```
+
+### One-Command Pipeline Run
+Run the entire product end-to-end with a single command:
+```bash
+python run_all.py
+```
+This automatically runs each stage in order:
+1. `ledger`: cleans daily records and computes weekly consumption.
+2. `forecast` and `anomaly`: computes 4-week demand projections and flags suspicious entries.
+3. `reorder`: calculates days of cover and indent quantities with urgency ratings.
+4. `insights`: calculates availability KPIs, renders charts, and writes the coordinator weekly review report.
+
+Output artifacts:
+- Report: `insights/out/weekly_review_<week_start>.md`
+- Charts: `insights/out/availability_heatmap.png`, `insights/out/stockout_by_clinic.png`
+
+## Parts and Owners
+
+| Part | Owner | Role | Key Responsibilities & Contract Outputs |
+|---|---|---|---|
+| `ledger/` | Sirigiri Tagore | Python Developer | Stock ledger cleaning & weekly aggregation (`shared/medicines.csv`, `shared/stock_daily_clean.csv`, `shared/weekly_consumption.csv`) |
+| `forecast/` | Harini K | AI & ML Engineer | 4-week weekly demand forecast per clinic and medicine (`shared/forecast_next_4w.csv`) |
+| `anomaly/` | Nandini M C | AI & ML Engineer | Unusual issue quantity detection for review (`shared/anomalies.csv`) |
+| `reorder/` | Manikanta Repaka | AI & ML Engineer | Days of cover, safety stock, and indent quantities (`shared/indent_recommendations.csv`) |
+| `insights/` | Vignesh Aadepu | Data Analytics (Integration Owner) | Availability KPIs, visual charts, and weekly coordinator review report (`insights/out/weekly_review_<week_start>.md`) |
+| `run_all.py` | Vignesh Aadepu | Integration Owner | Master pipeline orchestrator connecting all stages |
+
+## Report Artifacts & Visualizations
+
+The generated weekly review report integrates data and visualizations directly for the Monday review meeting:
+- **Weekly Review Report**: [insights/out/weekly_review_2026-11-02.md](insights/out/weekly_review_2026-11-02.md)
+- **Availability Heatmap**: ![Availability Heatmap](insights/out/availability_heatmap.png)
+- **Stockout Distribution**: ![Stockouts by Clinic](insights/out/stockout_by_clinic.png)
+
+## Integration Notes (Contract Mismatches Fixed)
+
+As integration owner this week, the following contract alignments and interface protections were implemented:
+1. **Configurable Path Resolution**: Handled seamless fallback between `shared/` and local sample files (`<part>/sample/`). If a teammate's part is unmerged or missing, `run_all.py` and `weekly_review.py` automatically utilize the contract baseline to avoid blocking.
+2. **Column Header Whitespace Normalization**: Added defensive `.str.strip()` sanitization to ensure leading/trailing whitespace in CSV headers does not break dictionary or DataFrame key lookups.
+3. **Unit vs. Commercial Pack Alignment**: Enforced that all ledger entries, forecasts, and indent quantities remain strictly in base dosage units (`tablet`, `capsule`, `sachet`). Packaging conversions are strictly confined to `indent_packs` using ceiling division based on `pack_size` from `medicines.csv`.
+4. **Dynamic Week-Start Resolution**: Standardized weekly reporting boundaries to ISO Monday dates (`YYYY-MM-DD`). The weekly review report generator dynamically infers the target review week from `weekly_consumption.csv` or `stock_daily_clean.csv`.
+5. **Defensive Formatting & Empty State Protection**: Guaranteed that tables (e.g. URGENT/SOON indents, anomalies) render human-readable fallback messages (e.g., *"No unusual entries detected"*) instead of failing or producing malformed Markdown when zero rows match a filter.
 
 ## How we work
 
