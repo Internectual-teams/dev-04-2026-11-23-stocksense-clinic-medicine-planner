@@ -1,4 +1,0 @@
-date,clinic_id,medicine_code,issued_qty,expected_qty,score,method,reason
-2026-11-04,VRH-03,PCM500,200,40,4.2,robust_z,Spike in issue quantity (5x daily average)
-2026-11-04,VRH-01,ORS,100,22,3.8,robust_z,Sudden high issue quantity after 2 days of stockout
-2026-11-02,VRH-02,PCM500,100,38,3.5,isolation_forest,Unusual issue volume compared to historical pattern

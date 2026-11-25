@@ -5,12 +5,10 @@ from insights.charts import (
     generate_availability_heatmap,
     generate_stockout_barchart,
 )
-from insights.weekly_review import create_weekly_review
 
 __all__ = [
     "availability",
     "trust_availability_kpi",
     "generate_availability_heatmap",
     "generate_stockout_barchart",
-    "create_weekly_review",
 ]
