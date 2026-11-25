@@ -1,0 +1,10 @@
+clinic_id,medicine_code,week_start,forecast_qty,method
+VRH-01,PCM500,2026-11-09,240,moving_avg_4w
+VRH-01,ORS,2026-11-09,140,moving_avg_4w
+VRH-01,AMX250,2026-11-09,85,moving_avg_4w
+VRH-02,PCM500,2026-11-09,240,moving_avg_4w
+VRH-02,ORS,2026-11-09,120,moving_avg_4w
+VRH-02,AMX250,2026-11-09,65,moving_avg_4w
+VRH-03,PCM500,2026-11-09,190,moving_avg_4w
+VRH-03,ORS,2026-11-09,135,moving_avg_4w
+VRH-03,AMX250,2026-11-09,55,moving_avg_4w
