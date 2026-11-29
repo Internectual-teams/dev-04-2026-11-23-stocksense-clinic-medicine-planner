@@ -10,6 +10,8 @@ from insights.charts import (
     generate_stockout_barchart,
 )
 from insights.generate_insights import run_insights_pipeline
+from insights.weekly_review import generate_weekly_review
+import run_all
 
 
 @pytest.fixture
@@ -132,3 +134,36 @@ def test_full_pipeline_run(tmp_path):
     assert "44.4%" in findings_text
     assert "VRH-03" in findings_text
     assert "ORS" in findings_text or "Oral rehydration salts" in findings_text
+
+
+def test_weekly_review_generation(tmp_path):
+    out_dir = tmp_path / "out"
+    report_path = generate_weekly_review(out_dir=str(out_dir))
+
+    assert report_path.name == "weekly_review_2026-11-02.md"
+    assert report_path.exists()
+    assert (out_dir / "availability_heatmap.png").exists()
+    assert (out_dir / "stockout_by_clinic.png").exists()
+
+    text = report_path.read_text(encoding="utf-8")
+    assert "44.4%" in text
+    assert "Priority Watchlist: 5 Lowest Availability Lines" in text
+    assert "Recommended Medicine Indents (URGENT & SOON)" in text
+    assert "URGENT" in text
+    assert "SOON" in text
+    assert "packs" in text
+    assert "Unusual Ledger Entries Requiring Coordinator Verification" in text
+    assert "robust_z" in text
+    assert "availability_heatmap.png" in text
+    assert "stockout_by_clinic.png" in text
+
+
+def test_run_all_end_to_end(tmp_path):
+    out_dir = tmp_path / "out"
+    report_path = run_all.main(shared_dir="shared", out_dir=str(out_dir))
+
+    assert report_path.exists()
+    assert report_path.name == "weekly_review_2026-11-02.md"
+    assert (out_dir / "findings.md").exists()
+    assert (out_dir / "availability_heatmap.png").exists()
+    assert (out_dir / "stockout_by_clinic.png").exists()

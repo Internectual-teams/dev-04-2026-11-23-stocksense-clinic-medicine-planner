@@ -2,14 +2,14 @@
 
 **Audience:** Trust Coordinators & Central Store Pharmacist  
 **Network:** Vanamitra Rural Health Network (12 Rural Primary Clinics)  
-**Reporting Period Starting:** `2026-11-02`  
+**Reporting Period Starting:** `2026-11-02`
 
 ---
 
 ## 1. Network Availability Executive Summary
 
-- **Trust-Level Availability KPI:** **44.4%**
-  *(Target: $\ge 95\%$ continuous availability across all clinic-medicine lines)*
+- **Trust-Level Availability KPI:** **44.4%**  
+  *(Target: >= 95% continuous availability across all clinic-medicine lines)*
 - **Target Compliance:** **4 of 9** clinic-medicine combinations met or exceeded the 95% target.
 - **Total Stockout Days Documented:** **10 facility-days** across the monitored network.
 
@@ -37,11 +37,11 @@ Central store dispatch recommendations for this week. Quantities are shown in ba
 |---|---|:---:|:---:|:---:|:---:|:---:|
 | `VRH-01` | Oral rehydration salts (`ORS`) | 0 | 0.0 | 200 | **4 packs** | **URGENT** |
 | `VRH-02` | Oral rehydration salts (`ORS`) | 0 | 0.0 | 200 | **4 packs** | **URGENT** |
-| `VRH-03` | Oral rehydration salts (`ORS`) | 0 | 0.0 | 200 | **4 packs** | **URGENT** |
 | `VRH-03` | Amoxicillin 250 mg (`AMX250`) | 0 | 0.0 | 200 | **2 packs** | **URGENT** |
+| `VRH-03` | Oral rehydration salts (`ORS`) | 0 | 0.0 | 200 | **4 packs** | **URGENT** |
 | `VRH-02` | Amoxicillin 250 mg (`AMX250`) | 2 | 0.2 | 200 | **2 packs** | **URGENT** |
-| `VRH-01` | Paracetamol 500 mg (`PCM500`) | 25 | 0.7 | 300 | **3 packs** | SOON |
 | `VRH-01` | Amoxicillin 250 mg (`AMX250`) | 10 | 0.7 | 300 | **3 packs** | SOON |
+| `VRH-01` | Paracetamol 500 mg (`PCM500`) | 25 | 0.7 | 300 | **3 packs** | SOON |
 | `VRH-03` | Paracetamol 500 mg (`PCM500`) | 50 | 1.6 | 300 | **3 packs** | SOON |
 | `VRH-02` | Paracetamol 500 mg (`PCM500`) | 130 | 3.4 | 200 | **2 packs** | SOON |
 

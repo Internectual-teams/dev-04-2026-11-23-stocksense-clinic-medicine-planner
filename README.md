@@ -74,7 +74,60 @@ Clinics: `VRH-01` to `VRH-12`. Dates ISO (YYYY-MM-DD). Weeks start on Monday. Al
 
 ## Running the whole product
 
-`python run_all.py` runs ledger → forecast and anomaly → reorder → insights and writes the weekly review report. The workspace runs Python in the browser, so nothing here starts a web server or calls a teammate's running service: parts talk only through the shared files above.
+### Setup
+
+1. Ensure **Python 3.10+** is installed.
+2. Install the required packages:
+   ```bash
+   pip install pandas numpy matplotlib pytest
+   ```
+
+### One-command run
+
+```bash
+python run_all.py
+```
+
+`run_all.py` runs `ledger` → `forecast` and `anomaly` → `reorder` → `insights` in contract order using the CSVs in `shared/`, and writes:
+- `insights/out/weekly_review_<week_start>.md` (consolidated coordinator report)
+- `insights/out/findings.md` (key narrative findings)
+- `insights/out/availability_heatmap.png` and `insights/out/stockout_by_clinic.png`
+
+To run the weekly review generator or test suite standalone:
+```bash
+python -m insights.weekly_review
+python -m pytest insights/test_insights.py -v
+```
+
+The workspace runs Python locally/in the browser, so nothing here starts a web server or calls a teammate's running service: parts talk only through the shared files above.
+
+## Parts and owners
+
+| Part / Folder | Owner | Role | Entrypoint / Interface | Status |
+|---|---|---|---|---|
+| `ledger/` | Sirigiri Tagore | Stock Ledger Cleaning & Weekly Consumption (Python) | `clean_ledger`, `weekly_consumption` | Pending PR merge (contract CSVs in `shared/`) |
+| `forecast/` | Harini K | Weekly Demand Forecast (AI & ML) | `forecast_next_weeks` | Pending PR merge (contract CSV in `shared/`) |
+| `reorder/` | Manikanta Repaka | Reorder & Safety Stock Engine (AI & ML) | `days_of_cover`, `recommend` | Pending PR merge (contract CSV in `shared/`) |
+| `anomaly/` | Nandini M C | Unusual Entry Detection (AI & ML) | `robust_flags`, `isolation_flags` | Pending PR merge (contract CSV in `shared/`) |
+| `insights/` & `run_all.py` | Vignesh Aadepu | Availability Insights, Weekly Review & Integration Owner | `availability`, `generate_weekly_review`, `run_all.py` | Implemented & tested |
+
+## Report outputs & screenshots
+
+- **Weekly Review Report:** [`insights/out/weekly_review_2026-11-02.md`](insights/out/weekly_review_2026-11-02.md)
+- **Coordinator Findings:** [`insights/out/findings.md`](insights/out/findings.md)
+
+### Availability Heatmap (`insights/out/availability_heatmap.png`)
+![Medicine Availability Heatmap](insights/out/availability_heatmap.png)
+
+### Stockout Days by Clinic (`insights/out/stockout_by_clinic.png`)
+![Total Stockout Days by Clinic](insights/out/stockout_by_clinic.png)
+
+## Integration notes
+
+- **Teammate PRs not yet on `origin`:** At integration time, only `main` and `DA-0002-W1-01` were pushed to `origin` (`ledger/`, `forecast/`, `reorder/`, and `anomaly/` branches were not yet present). To keep `python run_all.py` runnable end-to-end without blocking, `run_all.py` dynamically imports each teammate module when available and falls back cleanly to the validated contract CSVs in `shared/`.
+- **Weekly review filename & date resolution:** `insights/weekly_review.py` derives `<week_start>` from `shared/weekly_consumption.csv` (falling back to the Monday of the latest `date` in `shared/stock_daily_clean.csv`) so the output filename `insights/out/weekly_review_<week_start>.md` always matches the reporting week.
+- **Unicode & encoding safety on Windows:** Replaced non-ASCII math symbols (`>=` instead of `≥`) in generated markdown so reports render consistently across UTF-8 and Windows terminals.
+- **Column & unit alignment:** `insights/weekly_review.py` reads `indent_packs` alongside `indent_qty` from `shared/indent_recommendations.csv` and joins `medicine_code` against `shared/medicines.csv` so coordinator tables display human-readable medicine names alongside codes.
 
 ## How we work
 
